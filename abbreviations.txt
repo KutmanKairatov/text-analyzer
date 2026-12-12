@@ -1,0 +1,4 @@
+# Abbreviations that must not end a sentence by themselves.
+# "title" ones never end a sentence; "common" ones end it only when the next word starts with a capital letter.
+title: dr mr mrs ms prof sr jr st mt vs capt col gen lt sgt rev hon
+common: e.g. i.e. etc. u.s. u.k. a.m. p.m. inc. ltd. co. no. fig. approx. dept. jan. feb. mar. apr. jun. jul. aug. sep. sept. oct. nov. dec.
