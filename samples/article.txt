@@ -1,0 +1,3 @@
+Reading is one of the oldest skills of the modern school. Students read textbooks, articles, and essays every day, but not every text is equally easy to read. A short sentence with simple words is easy to understand. A long sentence with complicated, rarely used words, many clauses, and unusual punctuation demands much more attention from the reader.
+
+Readability formulas try to measure this difficulty with numbers. The Flesch Reading Ease score rewards short sentences and short words. The Flesch-Kincaid Grade Level converts the same idea into a school grade. Teachers, editors, and journalists use these scores to check whether a text fits its audience.
