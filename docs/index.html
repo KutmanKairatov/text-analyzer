@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Analyzer — Java project</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2340;--soft:#5b6482;--accent:#2563eb;--code:#1e1e2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#1c2340,#2b3a7a);color:#fff;padding:56px 20px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 8px;font-size:2.4rem}
+header p{margin:0;color:#cfd6f5;max-width:680px}
+.links{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.links a{background:#fff;color:#1c2340;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:10px}
+.links a.ghost{background:transparent;color:#fff;border:1px solid #8fa0ec}
+section{padding:34px 0 6px}
+h2{margin:0 0 14px;font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(28,35,64,.08)}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--soft);font-size:.95rem}
+pre{background:var(--code);color:#cdd6f4;border-radius:12px;padding:18px 20px;overflow:auto;font:14px/1.5 Consolas,'DejaVu Sans Mono',monospace}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:9px 14px;text-align:left;border-bottom:1px solid #e6e9f5}
+th{background:#eef1fb}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.shots img{width:100%;border-radius:10px;display:block}
+footer{padding:36px 0;color:var(--soft);font-size:.9rem}
+code{background:#e9edfb;padding:1px 6px;border-radius:5px;font-size:.92em}
+@media(max-width:520px){.shots{grid-template-columns:1fr}header h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Text Analyzer</h1>
+<p>A Java console application that reads an article, an essay or a customer review and calculates statistics, readability scores, vocabulary richness, repeated phrases and negation-aware sentiment.</p>
+<div class="links">
+<a href="https://github.com/KutmanKairatov/text-analyzer">Source code on GitHub</a>
+<a class="ghost" href="presentation.pdf">Presentation (PDF)</a>
+<a class="ghost" href="https://github.com/KutmanKairatov/text-analyzer#readme">README</a>
+</div>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Smart sentence segmentation</h3><p>Does not split on Dr., Mr., e.g., i.e., U.S., decimals such as 2.5, ellipses or initials.</p></div>
+<div class="card"><h3>Syllables and readability</h3><p>A heuristic syllable counter, Flesch Reading Ease and Flesch-Kincaid Grade Level.</p></div>
+<div class="card"><h3>Vocabulary and phrases</h3><p>Type-Token Ratio, keywords without stop-words, repeated 2-grams and 3-grams.</p></div>
+<div class="card"><h3>Negation-aware sentiment</h3><p>“not worried” is positive: a negation within 2 words before a sentiment word flips it.</p></div>
+<div class="card"><h3>KWIC concordance</h3><p>Every occurrence of a word with 4 words of context on each side.</p></div>
+<div class="card"><h3>Rhythm profile (custom)</h3><p>Reading time, lexical density, words used once and a histogram of sentence lengths.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Example</h2>
+<p>Input text:</p>
+<pre>Dr. Smith reviewed the 2.5 million budget report! Was the final plan clear?
+Yes, the plan was clear, and the team was not worried.</pre>
+<p>Part of the report:</p>
+<pre>--- 1. STRUCTURAL METRICS ---
+Characters (with spaces):    130
+Characters (no spaces):      107
+Alphabetic Words:             23
+Numeric Tokens:                1 (2.5)
+Sentences:                     3
+Avg. Sentence Length:       7.67 words
+
+--- 2. READABILITY &amp; VOCABULARY ---
+Estimated Syllables:          29
+Flesch Reading Ease:       92.38 / 100 (Very Easy)
+Flesch-Kincaid Grade:       2.28
+
+--- 4. SENTIMENT &amp; TONE ANALYSIS ---
+Positive Signals: "clear" (+1), "clear" (+1), "not worried" (+1, negated)
+Net Sentiment Score: +3 (POSITIVE)</pre>
+</section>
+
+<section>
+<h2>Menu</h2>
+<table>
+<tr><th>#</th><th>Action</th><th>#</th><th>Action</th></tr>
+<tr><td>1</td><td>Total word count</td><td>9</td><td>Readability</td></tr>
+<tr><td>2</td><td>Unique word count</td><td>10</td><td>TTR and keywords</td></tr>
+<tr><td>3</td><td>Average word length</td><td>11</td><td>Repeated 2- and 3-grams</td></tr>
+<tr><td>4</td><td>Sentence count</td><td>12</td><td>Sentiment with negation</td></tr>
+<tr><td>5</td><td>Most frequent words</td><td>13</td><td>KWIC concordance</td></tr>
+<tr><td>6</td><td>Longest word</td><td>14</td><td>Save the full report</td></tr>
+<tr><td>7</td><td>Shortest word</td><td>15</td><td>Load another file</td></tr>
+<tr><td><b>8</b></td><td><b>Rhythm profile (custom)</b></td><td>0</td><td>Exit</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Screenshots</h2>
+<div class="shots">
+<img src="img/01_menu.png" alt="Console menu">
+<img src="img/02_basic_stats.png" alt="Basic statistics">
+<img src="img/03_readability_rhythm.png" alt="Readability and rhythm profile">
+<img src="img/04_keywords_ngrams.png" alt="Keywords and n-grams">
+<img src="img/05_sentiment.png" alt="Sentiment analysis">
+<img src="img/06_kwic.png" alt="KWIC concordance">
+<img src="img/07_tests.png" alt="Test results">
+</div>
+<p style="color:#5b6482;font-size:.9rem">The images are rendered from the real output of the program.</p>
+</section>
+
+<section>
+<h2>Run it</h2>
+<pre>git clone https://github.com/KutmanKairatov/text-analyzer.git
+cd text-analyzer
+./run.sh article_input.txt      # Windows: run.bat
+./test.sh                       # 89 checks</pre>
+<p>JDK 17 or newer is required.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Kairatov Kutman · group SCA-25A · Ala-Too International University</div></footer>
+</body>
+</html>
